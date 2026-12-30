@@ -2,7 +2,7 @@
 // 各自の「いまの状態」をまるごと送り合うだけなので、切れてつなぎ直しても続きから遊べる
 const PRE='shiosai-golf-',MAX=16000;
 let lib=null;
-const loadLib=()=>lib||(lib=new Promise((ok,ng)=>{if(self.Peer)return ok(self.Peer);const s=document.createElement('script');s.src=new URL('../lib/peerjs.min.js',import.meta.url).href;s.onload=()=>self.Peer?ok(self.Peer):ng(Error('peerjs'));s.onerror=()=>{lib=null;s.remove();ng(Error('peerjs'))};document.head.append(s)}));
+export const loadLib=()=>lib||(lib=new Promise((ok,ng)=>{if(self.Peer)return ok(self.Peer);const s=document.createElement('script');s.src=new URL('../lib/peerjs.min.js',import.meta.url).href;s.onload=()=>self.Peer?ok(self.Peer):ng(Error('peerjs'));s.onerror=()=>{lib=null;s.remove();ng(Error('peerjs'))};document.head.append(s)}));
 const rnd=n=>[...crypto.getRandomValues(new Uint8Array(n))].map(v=>'abcdefghijklmnopqrstuvwxyz234567'[v&31]).join('');
 const digits=()=>String(100000+crypto.getRandomValues(new Uint32Array(1))[0]%900000);
 export const cleanCode=s=>String(s??'').normalize('NFKC').replace(/\D/g,'').slice(0,6);

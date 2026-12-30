@@ -1,7 +1,7 @@
 // 端末どうしの対戦: 部屋番号でつないだ相手と、各自の状態(1打ごとの記録)を見せ合う
 import {okKit} from './gear.js';
 import {Room} from './room.js';
-const num=(x,a,b,d=0)=>{x=+x;return Number.isFinite(x)?Math.min(b,Math.max(a,x)):d};
+export const num=(x,a,b,d=0)=>{x=+x;return Number.isFinite(x)?Math.min(b,Math.max(a,x)):d};
 export const cleanName=s=>String(s??'').replace(/[\p{C}\p{Zl}\p{Zp}]/gu,'').trim().slice(0,10)||'プレイヤー';
 export const LENS=['3','out','in','18'];
 // 相手から届く値は信用せず、範囲を確かめて作り直す
