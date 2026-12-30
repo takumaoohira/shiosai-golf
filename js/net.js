@@ -41,8 +41,8 @@ export class Net{
   find(n){const L=this.o?.q;return Array.isArray(L)?cleanShot(L.find(e=>e?.n===n)):null}
   next(){return this.find(this.rx+1)}
   ack(n){this.rx=n;this.put({ack:n})}
-  live(a,c){const t=performance.now();if(t-(this.lt||0)<220||a===this.la&&c===this.lc)return;this.lt=t;this.la=a;this.lc=c;this.put({lv:[a,c]})}
-  peerLive(){const l=this.o?.lv;return Array.isArray(l)?{a:num(l[0],-50,50),c:num(l[1],0,12)|0}:null}
+  live(a,c,n){const t=performance.now();if(t-(this.lt||0)<220||a===this.la&&c===this.lc&&n===this.ln)return;this.lt=t;this.la=a;this.lc=c;this.ln=n;this.put({lv:[a,c,n]})}
+  peerLive(){const l=this.o?.lv;return Array.isArray(l)?{a:num(l[0],-50,50),c:num(l[1],0,12)|0,t:num(l[2],0,30,30)|0}:null}
   // 最後の1打が相手に届くまで少し待ってから退室する
   close(){if(!this.room)return;this.on={};const t0=performance.now(),id=this.id,rm=this.room,end=()=>{this.off?.();if(this.g&&this.g.id===id)this.put(null);this.st='idle';setTimeout(()=>rm.leave(),0)};if(this.st!=='play'){this.st='idle';this.off?.();this.put(null);setTimeout(()=>rm.leave(),0);return}const w=()=>{if(!this.q.length||this.bye||performance.now()-t0>15000)end();else setTimeout(w,300)};w()}
 }
