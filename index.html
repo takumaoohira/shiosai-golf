@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>潮騒ゴルフ 18H</title>
+<meta name="description" content="全18ホールの3Dゴルフゲーム">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Zen+Antique&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap">
+<link rel="stylesheet" href="css/style.css">
+<script type="importmap">{"imports":{"three":"./lib/three.module.js","three/addons/":"./lib/addons/"}}</script>
+</head>
+<body>
+<canvas id="gl" aria-label="ゴルフコース"></canvas>
+
+<div id="hud" hidden>
+  <section id="holebox"><b id="h-no">1</b><div><span id="h-par"></span><strong id="h-name"></strong><small id="h-sc"></small></div></section>
+  <section id="rightbox">
+    <div id="windbox"><canvas id="wind" width="132" height="132"></canvas><span id="windt"></span></div>
+    <canvas id="map" width="180" height="330"></canvas>
+  </section>
+  <section id="dist"><div id="d-pin"></div><div id="d-sub"></div></section>
+  <section id="lie"><i id="lie-c"></i><div><b id="lie-n"></b><small id="lie-p"></small></div></section>
+  <section id="clubbox"><button id="c-up" aria-label="長いクラブ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 15l7-7 7 7"/></svg></button><div><canvas id="c-i"></canvas><b id="c-n"></b><small id="c-f"></small><strong id="c-y"></strong></div><button id="c-dn" aria-label="短いクラブ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button></section>
+  <section id="spin"><canvas id="spinc" width="160" height="160" aria-label="打点。ドラッグで回転をかける"></canvas><small id="spint">打点</small></section>
+  <section id="gaugebox"><canvas id="gauge"></canvas></section>
+  <button id="swing"><span id="swingt">ショット</span></button>
+  <button id="al" class="aim" aria-label="左を向く"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button id="ar" class="aim" aria-label="右を向く"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+  <nav id="tools"><button id="b-top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v13M6 11l6 6 6-6M4 21h16"/></svg>上から見る</button><button id="b-pow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L5 14h6l-1 8 9-13h-7z"/></svg>強振 <b id="pown">4</b></button><button id="b-cad"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v12H10l-5 4v-4H4z"/></svg>キャディ</button><button id="b-menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>メニュー</button></nav>
+  <div id="mp" hidden></div>
+  <div id="msg" aria-live="polite"></div>
+  <div id="say" hidden></div>
+</div>
+
+<main id="screen"></main>
+<div id="load"><div><h1>潮騒ゴルフ</h1><p id="load-t">コースを整備しています</p><progress id="load-b" max="1" value="0"></progress></div></div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
